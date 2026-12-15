@@ -59,7 +59,10 @@
         <tbody>
           <tr *ngFor="let wallet of dataWallet" class="wallet-row">
             <td (click)="goDetail(wallet)"><span class="wallet-name">{{ wallet.name }}</span></td>
-            <td (click)="goDetail(wallet)" class="wallet-balance">{{ wallet.balance | number:'1.0-0' }}</td>
+            <td (click)="goDetail(wallet)" class="wallet-balance">
+              <span *ngIf="showTotalBalance">{{ wallet.balance | number:'1.0-0' }}</span>
+              <span *ngIf="!showTotalBalance" class="masked-balance">••••••</span>
+            </td>
             <td>
               <div class="wallet-action">
                 <ion-button color="warning" fill="clear" (click)="openEditModal(wallet.id)">

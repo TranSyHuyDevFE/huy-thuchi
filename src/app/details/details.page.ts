@@ -23,6 +23,7 @@ export class DetailsPage implements OnInit {
   selectedStatIdx = 0;
   filterType: 'all' | 'expense' | 'income' = 'all';
   filterMonth = 'all';
+  showHistory = false;
 
   get selectedStat() { return this.transactionStats[this.selectedStatIdx] ?? null; }
 
@@ -66,9 +67,14 @@ export class DetailsPage implements OnInit {
   ngOnInit() {
     this.route.paramMap.subscribe(params => {
       this.walletId = params.get('id');
+      this.showHistory = false;
       this.loadWalletDetails();
       this.getTransactions();
     });
+  }
+
+  toggleHistory() {
+    this.showHistory = !this.showHistory;
   }
 
   customAmountValidator(control: AbstractControl) {

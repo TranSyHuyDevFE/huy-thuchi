@@ -58,65 +58,75 @@
   </ion-card>
 
   <!-- Transaction list -->
-  <ion-card class="trans-list-card">
-    <div class="section-header">
-      <ion-icon name="receipt-outline"></ion-icon>
-      <span>Lịch sử giao dịch</span>
-    </div>
-    <!-- Filter bar -->
-    <div class="filter-bar" *ngIf="transactions.length > 0">
-      <div class="filter-row">
-        <button class="pill" [class.active]="filterType === 'all'" (click)="filterType = 'all'">Tất cả</button>
-        <button class="pill expense-pill" [class.active]="filterType === 'expense'" (click)="filterType = 'expense'">
-          <ion-icon name="arrow-up-outline"></ion-icon> Thu chi
-        </button>
-        <button class="pill income-pill" [class.active]="filterType === 'income'" (click)="filterType = 'income'">
-          <ion-icon name="arrow-down-outline"></ion-icon> Thu nhập
-        </button>
+  <ion-card class="trans-list-card" [class.collapsed]="!showHistory">
+    <div class="section-header history-toggle-header" (click)="toggleHistory()">
+      <div class="history-title-left">
+        <ion-icon name="receipt-outline"></ion-icon>
+        <span>Lịch sử giao dịch</span>
+        <span class="history-count" *ngIf="transactions.length > 0">({{ transactions.length }})</span>
       </div>
-      <div class="filter-row">
-        <ion-select class="month-select" [(ngModel)]="filterMonth"
-          interface="action-sheet"
-          [interfaceOptions]="{ header: 'Chọn tháng/năm' }">
-          <ion-select-option *ngFor="let m of availableMonths" [value]="m">
-            {{ formatMonth(m) }}
-          </ion-select-option>
-        </ion-select>
-      </div>
+      <button type="button" class="view-toggle-btn">
+        <span>{{ showHistory ? 'Thu gọn' : 'Xem' }}</span>
+        <ion-icon [name]="showHistory ? 'chevron-up-outline' : 'chevron-down-outline'"></ion-icon>
+      </button>
     </div>
 
-    <div class="trans-list" *ngIf="transactions.length > 0; else noTransactions">
-      <div class="empty-filter" *ngIf="filteredTransactions.length === 0">
-        <ion-icon name="search-outline"></ion-icon>
-        <p>Không có giao dịch nào</p>
+    <ng-container *ngIf="showHistory">
+      <!-- Filter bar -->
+      <div class="filter-bar" *ngIf="transactions.length > 0">
+        <div class="filter-row">
+          <button class="pill" [class.active]="filterType === 'all'" (click)="filterType = 'all'">Tất cả</button>
+          <button class="pill expense-pill" [class.active]="filterType === 'expense'" (click)="filterType = 'expense'">
+            <ion-icon name="arrow-up-outline"></ion-icon> Thu chi
+          </button>
+          <button class="pill income-pill" [class.active]="filterType === 'income'" (click)="filterType = 'income'">
+            <ion-icon name="arrow-down-outline"></ion-icon> Thu nhập
+          </button>
+        </div>
+        <div class="filter-row">
+          <ion-select class="month-select" [(ngModel)]="filterMonth"
+            interface="action-sheet"
+            [interfaceOptions]="{ header: 'Chọn tháng/năm' }">
+            <ion-select-option *ngFor="let m of availableMonths" [value]="m">
+              {{ formatMonth(m) }}
+            </ion-select-option>
+          </ion-select>
+        </div>
       </div>
-      <div class="trans-item" *ngFor="let transaction of filteredTransactions"
-        [class.expense]="transaction.status == 1"
-        [class.income]="transaction.status == 2">
-        <div class="trans-icon-wrap">
-          <ion-icon [name]="transaction.status == 1 ? 'arrow-up-outline' : 'arrow-down-outline'"></ion-icon>
+
+      <div class="trans-list" *ngIf="transactions.length > 0; else noTransactions">
+        <div class="empty-filter" *ngIf="filteredTransactions.length === 0">
+          <ion-icon name="search-outline"></ion-icon>
+          <p>Không có giao dịch nào</p>
         </div>
-        <div class="trans-info">
-          <span class="trans-note">{{ transaction.note }}</span>
-          <span class="trans-date">{{ transaction.created_at | date:'dd/MM/yyyy HH:mm' }}</span>
-        </div>
-        <div class="trans-right">
-          <span class="trans-amount" [class.neg]="transaction.status == 1" [class.pos]="transaction.status == 2">
-            {{ transaction.status == 1 ? '-' : '+' }}{{ transaction.amount | number:'1.0-0' }}đ
-          </span>
-          <div class="trans-actions">
-            <ion-icon name="create-outline" (click)="openEditModal(transaction)"></ion-icon>
-            <ion-icon name="close-circle-outline" (click)="deleteTransaction(transaction)"></ion-icon>
+        <div class="trans-item" *ngFor="let transaction of filteredTransactions"
+          [class.expense]="transaction.status == 1"
+          [class.income]="transaction.status == 2">
+          <div class="trans-icon-wrap">
+            <ion-icon [name]="transaction.status == 1 ? 'arrow-up-outline' : 'arrow-down-outline'"></ion-icon>
+          </div>
+          <div class="trans-info">
+            <span class="trans-note">{{ transaction.note }}</span>
+            <span class="trans-date">{{ transaction.created_at | date:'dd/MM/yyyy HH:mm' }}</span>
+          </div>
+          <div class="trans-right">
+            <span class="trans-amount" [class.neg]="transaction.status == 1" [class.pos]="transaction.status == 2">
+              {{ transaction.status == 1 ? '-' : '+' }}{{ transaction.amount | number:'1.0-0' }}đ
+            </span>
+            <div class="trans-actions">
+              <ion-icon name="create-outline" (click)="openEditModal(transaction)"></ion-icon>
+              <ion-icon name="close-circle-outline" (click)="deleteTransaction(transaction)"></ion-icon>
+            </div>
           </div>
         </div>
       </div>
-    </div>
-    <ng-template #noTransactions>
-      <div class="empty-state">
-        <ion-icon name="document-outline"></ion-icon>
-        <p>Chưa có giao dịch nào</p>
-      </div>
-    </ng-template>
+      <ng-template #noTransactions>
+        <div class="empty-state">
+          <ion-icon name="document-outline"></ion-icon>
+          <p>Chưa có giao dịch nào</p>
+        </div>
+      </ng-template>
+    </ng-container>
   </ion-card>
 
   <!-- Stats card with dropdown -->
