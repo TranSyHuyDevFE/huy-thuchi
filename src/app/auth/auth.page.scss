@@ -1,0 +1,163 @@
+.auth-content {
+    --background: #0d0d1a;
+}
+
+.bg-overlay {
+    position: absolute;
+    inset: 0;
+    background:
+        radial-gradient(ellipse at 20% 20%, rgba(167, 139, 250, 0.15) 0%, transparent 50%),
+        radial-gradient(ellipse at 80% 80%, rgba(45, 211, 111, 0.1) 0%, transparent 50%),
+        radial-gradient(ellipse at 50% 50%, rgba(0, 0, 0, 0.4) 0%, transparent 100%);
+    z-index: 0;
+}
+
+.auth-wrapper {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 100%;
+    padding: 32px 24px 48px;
+    text-align: center;
+    gap: 36px;
+}
+
+// ── Brand section ─────────────────────────────────────────────────────────────
+.brand {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    animation: slideDown 0.7s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+
+    .brand-icon {
+        width: 88px;
+        height: 88px;
+        border-radius: 28px;
+        background: linear-gradient(135deg, #a78bfa 0%, #2dd36f 100%);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        box-shadow:
+            0 12px 40px rgba(167, 139, 250, 0.4),
+            0 0 0 1px rgba(255,255,255,0.1);
+
+        ion-icon {
+            font-size: 44px;
+            color: #fff;
+        }
+    }
+
+    .brand-title {
+        font-size: 32px;
+        font-weight: 800;
+        color: #fff;
+        letter-spacing: 1px;
+        margin: 0;
+        background: linear-gradient(to right, #e2e8f0, #a78bfa);
+        -webkit-background-clip: text;
+        background-clip: text;
+        -webkit-text-fill-color: transparent;
+    }
+
+    .brand-sub {
+        font-size: 14px;
+        color: #64748b;
+        font-style: italic;
+        line-height: 1.7;
+        margin: 0;
+    }
+}
+
+// ── Glass card ────────────────────────────────────────────────────────────────
+.glass-card {
+    width: 100%;
+    max-width: 360px;
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(24px);
+    -webkit-backdrop-filter: blur(24px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 24px;
+    padding: 32px 24px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+    animation: slideUp 0.7s cubic-bezier(0.34, 1.56, 0.64, 1) 0.15s both;
+
+    .card-label {
+        font-size: 14px;
+        color: #94a3b8;
+        margin: 0 0 20px;
+        font-weight: 500;
+    }
+
+    .input-wrap {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        background: rgba(255, 255, 255, 0.07);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        border-radius: 14px;
+        padding: 4px 16px;
+        margin-bottom: 20px;
+        transition: border-color 0.25s, box-shadow 0.25s;
+
+        &.focused {
+            border-color: #a78bfa;
+            box-shadow: 0 0 0 3px rgba(167, 139, 250, 0.15);
+        }
+
+        .lock-icon {
+            font-size: 18px;
+            color: #a78bfa;
+            flex-shrink: 0;
+        }
+
+        ion-input {
+            --color: #e2e8f0;
+            --placeholder-color: #475569;
+            --padding-start: 0;
+            font-size: 20px;
+            letter-spacing: 4px;
+            flex: 1;
+        }
+    }
+
+    .login-btn {
+        --background: linear-gradient(135deg, #a78bfa 0%, #2dd36f 100%);
+        --background-activated: linear-gradient(135deg, #8b5cf6 0%, #16a34a 100%);
+        --border-radius: 14px;
+        --box-shadow: 0 8px 24px rgba(167, 139, 250, 0.35);
+        height: 52px;
+        font-size: 16px;
+        font-weight: 700;
+        letter-spacing: 0.3px;
+        text-transform: none;
+        margin: 0;
+    }
+}
+
+// ── Footer ────────────────────────────────────────────────────────────────────
+.footer-target {
+    font-size: 13px;
+    color: #475569;
+    font-weight: 600;
+    animation: fadeIn 1s ease 0.6s both;
+}
+
+// ── Animations ────────────────────────────────────────────────────────────────
+@keyframes slideDown {
+    from { opacity: 0; transform: translateY(-28px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slideUp {
+    from { opacity: 0; transform: translateY(28px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to   { opacity: 1; }
+}

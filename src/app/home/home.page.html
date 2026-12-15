@@ -1,0 +1,225 @@
+<ion-header [translucent]="true">
+  <ion-toolbar>
+    <ion-title>
+      <div class="round-img-title">
+        <svg class="money-logo" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="MoneyTrack logo">
+          <defs>
+            <linearGradient id="coinGrad" x1="6" y1="6" x2="42" y2="42" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#4ade80" />
+              <stop offset="100%" stop-color="#16a34a" />
+            </linearGradient>
+          </defs>
+          <circle cx="24" cy="24" r="20" fill="url(#coinGrad)" fill-opacity="0.18" stroke="#4ade80" stroke-width="2.5" />
+          <circle cx="24" cy="24" r="14.5" stroke="#4ade80" stroke-opacity="0.4" stroke-width="1.2" stroke-dasharray="3 2" />
+          <path d="M24 13V35M28.5 18.5C28.5 16.567 26.485 15 24 15C21.515 15 19.5 16.567 19.5 18.5C19.5 20.433 21.515 21.8 24 22.4C26.485 23 28.5 24.367 28.5 26.5C28.5 28.433 26.485 30 24 30C21.515 30 19.5 28.433 19.5 26.5"
+            stroke="#4ade80" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+      </div>
+    </ion-title>
+    <ion-buttons slot="end">
+      <button class="logout-btn" (click)="logout()">
+        <ion-icon name="log-out-outline"></ion-icon>
+      </button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+<ion-content [fullscreen]="true">
+  <ion-card class="total-card">
+    <div class="total-header">
+      <div class="total-label">Tổng số dư</div>
+      <button
+        type="button"
+        class="eye-toggle-btn"
+        (click)="toggleTotalBalance()"
+        [attr.aria-label]="showTotalBalance ? 'Ẩn số dư' : 'Hiện số dư'">
+        <ion-icon [name]="showTotalBalance ? 'eye-outline' : 'eye-off-outline'"></ion-icon>
+      </button>
+    </div>
+    <div class="total-amount">
+      <ion-icon name="wallet-outline"></ion-icon>
+      <span *ngIf="showTotalBalance">{{ totals | number:'1.0-0' }} VND</span>
+      <span *ngIf="!showTotalBalance" class="masked-amount">•••••••• VND</span>
+    </div>
+  </ion-card>
+
+  <ion-card class="wallet-card">
+    <div class="section-header">
+      <ion-icon name="layers-outline"></ion-icon>
+      <span>Danh sách ví</span>
+    </div>
+    <ion-card-content class="wallet-table-content">
+      <table class="wallet-table">
+        <thead>
+          <tr>
+            <th>Tên ví</th>
+            <th>Số dư</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let wallet of dataWallet" class="wallet-row">
+            <td (click)="goDetail(wallet)"><span class="wallet-name">{{ wallet.name }}</span></td>
+            <td (click)="goDetail(wallet)" class="wallet-balance">{{ wallet.balance | number:'1.0-0' }}</td>
+            <td>
+              <div class="wallet-action">
+                <ion-button color="warning" fill="clear" (click)="openEditModal(wallet.id)">
+                  <ion-icon name="create-outline"></ion-icon>
+                </ion-button>
+                <ion-button (click)="deleteWallet(wallet.id)" color="danger" fill="clear">
+                  <ion-icon name="trash-outline"></ion-icon>
+                </ion-button>
+                <ion-button (click)="goDetail(wallet)" color="success" fill="clear">
+                  <ion-icon name="enter-outline"></ion-icon>
+                </ion-button>
+              </div>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </ion-card-content>
+
+    <div class="divider"></div>
+
+    <div class="section-header">
+      <ion-icon name="add-circle-outline"></ion-icon>
+      <span>Thêm ví mới</span>
+    </div>
+    <div class="add-wallet-form" [formGroup]="walletForm">
+      <div class="form-row">
+        <div class="form-field">
+          <label class="field-label">Tên ví <span class="required">*</span></label>
+          <ion-input class="custom-input" formControlName="name" placeholder="Nhập tên ví"
+            [ngClass]="{'invalid': walletForm.controls['name'].invalid && walletForm.controls['name'].touched}">
+          </ion-input>
+        </div>
+        <div class="form-field">
+          <label class="field-label">Số dư <span class="required">*</span></label>
+          <ion-input class="custom-input" formControlName="balance" placeholder="VD: 500k"
+            (ionInput)="onAmountChange($event)"
+            [ngClass]="{'invalid': walletForm.controls['balance'].invalid && walletForm.controls['balance'].touched}">
+          </ion-input>
+        </div>
+      </div>
+      <ion-button expand="block" color="success" (click)="addWallet()" [disabled]="walletForm.invalid" class="add-btn">
+        <ion-icon name="add-circle-outline" slot="start"></ion-icon>
+        Thêm ví
+      </ion-button>
+    </div>
+  </ion-card>
+
+  <ion-grid class="summary-grid" *ngIf="(yearlySummary && selectedYear) || dataSum.length > 0">
+    <ion-row>
+      <ion-col size="12" *ngIf="yearlySummary && selectedYear">
+        <ion-card class="transaction-card yearly-card">
+          <div class="card-header-custom yearly-header">
+            <div class="header-title-group">
+              <ion-icon name="stats-chart-outline" class="calendar-icon"></ion-icon>
+              <span class="month-label">Tổng năm {{ selectedYear }}</span>
+              <span class="month-count">({{ yearlySummary.month_count }} tháng)</span>
+            </div>
+            <div class="year-pills" *ngIf="availableYears.length > 1">
+              <button
+                type="button"
+                class="year-pill"
+                *ngFor="let year of availableYears"
+                [class.active]="year === selectedYear"
+                (click)="selectYear(year)">
+                {{ year }}
+              </button>
+            </div>
+          </div>
+          <ion-card-content>
+            @let yearPie = getPieData(yearlySummary);
+            <div class="chart-wrapper">
+              <svg viewBox="0 0 100 100" class="pie-svg">
+                <circle cx="50" cy="50" r="40" fill="none" stroke="#1e1e2e" stroke-width="12" />
+                <circle cx="50" cy="50" r="40" fill="none" stroke="#eb445a" stroke-width="12"
+                  [attr.stroke-dasharray]="yearPie.expDash + ' ' + yearPie.circumference" stroke-dashoffset="0"
+                  transform="rotate(-90 50 50)" />
+                <circle cx="50" cy="50" r="40" fill="none" stroke="#2dd36f" stroke-width="12"
+                  [attr.stroke-dasharray]="yearPie.incDash + ' ' + yearPie.circumference" [attr.stroke-dashoffset]="yearPie.incOffset"
+                  transform="rotate(-90 50 50)" />
+                <text x="50" y="45" text-anchor="middle" font-size="8" fill="#cccccc">Tổng</text>
+                <text x="50" y="57" text-anchor="middle" font-size="6.5" fill="#ffffff" font-weight="bold">{{
+                  (yearlySummary.total_expense + yearlySummary.total_income) | number:'1.0-0' }}</text>
+              </svg>
+            </div>
+            <div class="legend">
+              <div class="legend-item">
+                <div class="legend-left">
+                  <span class="dot expense"></span>
+                  <span class="legend-label">Thu chi</span>
+                </div>
+                <div class="legend-right">
+                  <span class="legend-pct expense-pct">{{ yearPie.expPct }}%</span>
+                  <span class="legend-amount">{{ yearlySummary.total_expense | number:'1.0-0' }} đ</span>
+                </div>
+              </div>
+              <div class="legend-divider"></div>
+              <div class="legend-item">
+                <div class="legend-left">
+                  <span class="dot income"></span>
+                  <span class="legend-label">Thu nhập</span>
+                </div>
+                <div class="legend-right">
+                  <span class="legend-pct income-pct">{{ yearPie.incPct }}%</span>
+                  <span class="legend-amount">{{ yearlySummary.total_income | number:'1.0-0' }} đ</span>
+                </div>
+              </div>
+            </div>
+          </ion-card-content>
+        </ion-card>
+      </ion-col>
+
+      <ion-col size="6" *ngFor="let sum of dataSum">
+        <ion-card class="transaction-card monthly-card">
+          <div class="card-header-custom">
+            <ion-icon name="calendar-outline" class="calendar-icon"></ion-icon>
+            <span class="month-label">T{{ sum.month_start | date:'MM/yyyy' }}</span>
+          </div>
+          <ion-card-content>
+            @let pie = getPieData(sum);
+            <div class="chart-wrapper">
+              <svg viewBox="0 0 100 100" class="pie-svg">
+                <circle cx="50" cy="50" r="40" fill="none" stroke="#1e1e2e" stroke-width="12" />
+                <circle cx="50" cy="50" r="40" fill="none" stroke="#eb445a" stroke-width="12"
+                  [attr.stroke-dasharray]="pie.expDash + ' ' + pie.circumference" stroke-dashoffset="0"
+                  transform="rotate(-90 50 50)" />
+                <circle cx="50" cy="50" r="40" fill="none" stroke="#2dd36f" stroke-width="12"
+                  [attr.stroke-dasharray]="pie.incDash + ' ' + pie.circumference" [attr.stroke-dashoffset]="pie.incOffset"
+                  transform="rotate(-90 50 50)" />
+                <text x="50" y="45" text-anchor="middle" font-size="8" fill="#cccccc">Tổng</text>
+                <text x="50" y="57" text-anchor="middle" font-size="6.5" fill="#ffffff" font-weight="bold">{{
+                  (sum.total_expense + sum.total_income) | number:'1.0-0' }}</text>
+              </svg>
+            </div>
+            <div class="legend">
+              <div class="legend-item">
+                <div class="legend-left">
+                  <span class="dot expense"></span>
+                  <span class="legend-label">Thu chi</span>
+                  <span class="legend-pct expense-pct">{{ pie.expPct }}%</span>
+                </div>
+                <div class="legend-right">
+                  <span class="legend-amount">{{ sum.total_expense | number:'1.0-0' }} đ</span>
+                </div>
+              </div>
+              <div class="legend-divider"></div>
+              <div class="legend-item">
+                <div class="legend-left">
+                  <span class="dot income"></span>
+                  <span class="legend-label">Thu nhập</span>
+                  <span class="legend-pct income-pct">{{ pie.incPct }}%</span>
+                </div>
+                <div class="legend-right">
+                  <span class="legend-amount">{{ sum.total_income | number:'1.0-0' }} đ</span>
+                </div>
+              </div>
+            </div>
+          </ion-card-content>
+        </ion-card>
+      </ion-col>
+    </ion-row>
+  </ion-grid>
+
+</ion-content>

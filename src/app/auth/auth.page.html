@@ -1,0 +1,37 @@
+<ion-content class="auth-content" [fullscreen]="true">
+  <div class="bg-overlay"></div>
+
+  <div class="auth-wrapper">
+
+    <div class="brand">
+      <div class="brand-icon">
+        <ion-icon name="wallet-outline"></ion-icon>
+      </div>
+      <h1 class="brand-title">MoneyTrack</h1>
+      <p class="brand-sub">"Kỷ luật từng đồng hôm nay<br/>Sẵn sàng cho tương lai ngày mai"</p>
+    </div>
+
+    <div class="glass-card">
+      <p class="card-label">Nhập mã bí mật để tiếp tục</p>
+
+      <div class="input-wrap" [class.focused]="inputFocused">
+        <ion-icon name="lock-closed-outline" class="lock-icon"></ion-icon>
+        <ion-input
+          type="password"
+          [(ngModel)]="password"
+          placeholder="••••••••"
+          maxlength="10"
+          (ionFocus)="inputFocused = true"
+          (ionBlur)="inputFocused = false"
+          (keyup.enter)="verifyPassword()">
+        </ion-input>
+      </div>
+
+      <ion-button expand="block" class="login-btn" (click)="verifyPassword()">
+        <ion-icon name="key-outline" slot="start"></ion-icon>
+        Mở Hộp Tiết Kiệm
+      </ion-button>
+    </div>
+
+  </div>
+</ion-content>
