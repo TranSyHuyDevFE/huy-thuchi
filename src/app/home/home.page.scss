@@ -1,27 +1,32 @@
 ion-spinner {
-    --color: #54dc98;
+    --color: #10b981;
 }
 
 ion-content {
-    --background: #0d0d1a;
+    --background: #f4f7fb;
 }
 
 ion-header {
-    background: transparent;
-    --background: transparent;
+    background: #ffffff;
+    --background: #ffffff;
+    box-shadow: 0 2px 10px rgba(15, 23, 42, 0.05);
 }
 
 ion-toolbar {
-    --background: transparent;
-    --border-color: transparent;
+    --background: #ffffff;
+    --border-color: #e2e8f0;
+
+    ion-title {
+        color: #0f172a;
+    }
 }
 
 .logout-btn {
     display: flex;
     align-items: center;
     justify-content: center;
-    background: rgba(251, 113, 133, 0.12);
-    border: 1px solid rgba(251, 113, 133, 0.25);
+    background: #fff1f2;
+    border: 1px solid #fecdd3;
     border-radius: 10px;
     padding: 6px 10px;
     margin-right: 8px;
@@ -29,7 +34,7 @@ ion-toolbar {
 
     ion-icon {
         font-size: 20px;
-        color: #fb7185;
+        color: #e11d48;
     }
 }
 
@@ -52,9 +57,9 @@ ion-button {
 
 // ── Total balance card ────────────────────────────────────────────────────────
 .total-card {
-    background: linear-gradient(135deg, #0f3460 0%, #16213e 60%, #1a1a2e 100%);
+    background: linear-gradient(135deg, #10b981 0%, #059669 60%, #047857 100%);
     border-radius: 20px;
-    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
+    box-shadow: 0 10px 28px rgba(16, 185, 129, 0.25);
     padding: 20px 20px 18px;
     margin: 12px 16px 8px;
 
@@ -67,20 +72,21 @@ ion-button {
 
     .total-label {
         font-size: 13px;
-        color: #94a3b8;
+        color: rgba(255, 255, 255, 0.85);
         letter-spacing: 1px;
         text-transform: uppercase;
+        font-weight: 600;
     }
 
     .eye-toggle-btn {
         display: flex;
         align-items: center;
         justify-content: center;
-        background: rgba(255, 255, 255, 0.08);
-        border: 1px solid rgba(255, 255, 255, 0.14);
+        background: rgba(255, 255, 255, 0.2);
+        border: 1px solid rgba(255, 255, 255, 0.35);
         border-radius: 10px;
         padding: 6px 8px;
-        color: #cbd5e1;
+        color: #ffffff;
         cursor: pointer;
 
         ion-icon {
@@ -94,7 +100,7 @@ ion-button {
         gap: 10px;
         font-size: 28px;
         font-weight: 800;
-        color: #4ade80;
+        color: #ffffff;
 
         ion-icon {
             font-size: 28px;
@@ -108,9 +114,10 @@ ion-button {
 
 // ── Wallet list + form card ───────────────────────────────────────────────────
 .wallet-card {
-    background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
     border-radius: 16px;
-    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+    box-shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
     overflow: hidden;
     margin: 8px 16px;
     padding-bottom: 8px;
@@ -122,7 +129,7 @@ ion-button {
         padding: 14px 16px 4px;
         font-size: 14px;
         font-weight: 700;
-        color: #a78bfa;
+        color: #4f46e5;
         letter-spacing: 0.5px;
 
         ion-icon {
@@ -132,7 +139,7 @@ ion-button {
 
     .divider {
         height: 1px;
-        background: rgba(255, 255, 255, 0.08);
+        background: #e2e8f0;
         margin: 8px 16px;
     }
 
@@ -152,11 +159,11 @@ ion-button {
             text-align: left;
             text-transform: uppercase;
             letter-spacing: 0.5px;
-            border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+            border-bottom: 1px solid #e2e8f0;
         }
 
         .wallet-row {
-            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            border-bottom: 1px solid #f1f5f9;
 
             &:last-child { border-bottom: none; }
 
@@ -168,14 +175,14 @@ ion-button {
             .wallet-name {
                 font-size: 14px;
                 font-weight: 600;
-                color: #e2e8f0;
+                color: #0f172a;
                 font-style: italic;
             }
 
             .wallet-balance {
                 font-size: 14px;
                 font-weight: 700;
-                color: #4ade80;
+                color: #059669;
             }
         }
     }
@@ -206,30 +213,30 @@ ion-button {
         .field-label {
             font-size: 12px;
             font-weight: 600;
-            color: #94a3b8;
+            color: #475569;
             letter-spacing: 0.4px;
             padding-left: 4px;
 
             .required {
-                color: #fb7185;
+                color: #e11d48;
                 margin-left: 2px;
             }
         }
 
         .custom-input {
-            --background: rgba(255, 255, 255, 0.07);
-            --color: #e2e8f0;
-            --placeholder-color: #475569;
+            --background: #f8fafc;
+            --color: #0f172a;
+            --placeholder-color: #94a3b8;
             --padding-start: 12px;
             --padding-end: 12px;
             --padding-top: 10px;
             --padding-bottom: 10px;
             border-radius: 10px;
             font-size: 14px;
-            border: 1px solid rgba(255, 255, 255, 0.1);
+            border: 1px solid #cbd5e1;
 
             &.invalid {
-                border-color: #fb7185;
+                border-color: #e11d48;
             }
         }
 
@@ -259,10 +266,11 @@ ion-button {
 }
 
 .transaction-card {
-    background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
     border-radius: 16px;
     overflow: hidden;
-    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+    box-shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
     margin: 8px 16px;
 
     .card-header-custom {
@@ -273,12 +281,12 @@ ion-button {
 
         .calendar-icon {
             font-size: 18px;
-            color: #a78bfa;
+            color: #6366f1;
         }
         .month-label {
             font-size: 16px;
             font-weight: 700;
-            color: #e2e8f0;
+            color: #0f172a;
             letter-spacing: 0.5px;
         }
     }
@@ -292,7 +300,7 @@ ion-button {
     .pie-svg {
         width: 170px;
         height: 170px;
-        filter: drop-shadow(0 4px 12px rgba(0, 0, 0, 0.5));
+        filter: drop-shadow(0 4px 10px rgba(15, 23, 42, 0.08));
     }
 
     .legend {
@@ -300,7 +308,8 @@ ion-button {
         flex-direction: column;
         gap: 0;
         margin: 8px 0 4px;
-        background: rgba(255, 255, 255, 0.05);
+        background: #f8fafc;
+        border: 1px solid #e2e8f0;
         border-radius: 12px;
         overflow: hidden;
 
@@ -327,13 +336,13 @@ ion-button {
                 height: 10px;
                 border-radius: 50%;
                 flex-shrink: 0;
-                &.expense { background: #eb445a; box-shadow: 0 0 6px #eb445a88; }
-                &.income  { background: #2dd36f; box-shadow: 0 0 6px #2dd36f88; }
+                &.expense { background: #f43f5e; box-shadow: 0 0 6px rgba(244, 63, 94, 0.4); }
+                &.income  { background: #10b981; box-shadow: 0 0 6px rgba(16, 185, 129, 0.4); }
             }
 
             .legend-label {
                 font-size: 14px;
-                color: #cbd5e1;
+                color: #334155;
                 font-weight: 500;
             }
 
@@ -342,13 +351,14 @@ ion-button {
                 font-weight: 700;
                 min-width: 36px;
                 text-align: right;
-                &.expense-pct { color: #fb7185; }
-                &.income-pct  { color: #4ade80; }
+                &.expense-pct { color: #e11d48; }
+                &.income-pct  { color: #059669; }
             }
 
             .legend-amount {
                 font-size: 13px;
-                color: #94a3b8;
+                color: #0f172a;
+                font-weight: 600;
                 min-width: 90px;
                 text-align: right;
             }
@@ -356,14 +366,14 @@ ion-button {
 
         .legend-divider {
             height: 1px;
-            background: rgba(255, 255, 255, 0.08);
+            background: #e2e8f0;
             margin: 0 14px;
         }
     }
 }
 
 .yearly-card {
-    border: 1px solid rgba(167, 139, 250, 0.25);
+    border: 1px solid rgba(99, 102, 241, 0.3);
 
     .yearly-header {
         justify-content: space-between;
@@ -378,7 +388,7 @@ ion-button {
 
         .month-count {
             font-size: 12px;
-            color: #94a3b8;
+            color: #64748b;
             font-weight: 500;
         }
 
@@ -390,9 +400,9 @@ ion-button {
         }
 
         .year-pill {
-            background: rgba(255, 255, 255, 0.06);
-            color: #94a3b8;
-            border: 1px solid rgba(255, 255, 255, 0.1);
+            background: #f1f5f9;
+            color: #475569;
+            border: 1px solid #cbd5e1;
             border-radius: 999px;
             padding: 4px 10px;
             font-size: 12px;
@@ -401,9 +411,9 @@ ion-button {
             transition: all 0.2s ease;
 
             &.active {
-                background: rgba(167, 139, 250, 0.2);
-                color: #c4b5fd;
-                border-color: rgba(167, 139, 250, 0.5);
+                background: #eef2ff;
+                color: #4f46e5;
+                border-color: #6366f1;
             }
         }
     }
@@ -459,7 +469,7 @@ ion-button {
             .legend-amount {
                 font-size: 12px;
                 font-weight: 600;
-                color: #e2e8f0;
+                color: #0f172a;
                 min-width: auto;
             }
         }

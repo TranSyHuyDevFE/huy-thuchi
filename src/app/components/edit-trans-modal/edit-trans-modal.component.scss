@@ -1,6 +1,6 @@
 ion-toolbar {
-    --background: #1a1a2e;
-    --border-color: rgba(255,255,255,0.08);
+    --background: #ffffff;
+    --border-color: #e2e8f0;
 
     .modal-header {
         display: flex;
@@ -14,12 +14,12 @@ ion-toolbar {
             gap: 8px;
             font-size: 16px;
             font-weight: 700;
-            color: #e2e8f0;
+            color: #0f172a;
 
             ion-icon {
                 font-size: 20px;
-                &.icon-expense { color: #fb7185; }
-                &.icon-income  { color: #4ade80; }
+                &.icon-expense { color: #e11d48; }
+                &.icon-income  { color: #059669; }
             }
         }
 
@@ -32,7 +32,7 @@ ion-toolbar {
 }
 
 ion-content {
-    --background: #0d0d1a;
+    --background: #f4f7fb;
 }
 
 .modal-body {
@@ -49,17 +49,17 @@ ion-content {
         padding: 12px 14px;
 
         &.expense {
-            background: rgba(235,68,90,0.12);
-            border: 1px solid rgba(235,68,90,0.25);
-            ion-icon { color: #fb7185; }
-            .badge-amount { color: #fb7185; }
+            background: #fff1f2;
+            border: 1px solid #fecdd3;
+            ion-icon { color: #e11d48; }
+            .badge-amount { color: #e11d48; }
         }
 
         &.income {
-            background: rgba(45,211,111,0.12);
-            border: 1px solid rgba(45,211,111,0.25);
-            ion-icon { color: #4ade80; }
-            .badge-amount { color: #4ade80; }
+            background: #ecfdf5;
+            border: 1px solid #a7f3d0;
+            ion-icon { color: #059669; }
+            .badge-amount { color: #059669; }
         }
 
         ion-icon { font-size: 22px; flex-shrink: 0; }
@@ -73,7 +73,7 @@ ion-content {
             .badge-note {
                 font-size: 14px;
                 font-weight: 600;
-                color: #e2e8f0;
+                color: #0f172a;
             }
 
             .badge-amount {
@@ -85,8 +85,9 @@ ion-content {
         .badge-type {
             font-size: 11px;
             font-weight: 600;
-            color: #64748b;
-            background: rgba(255,255,255,0.07);
+            color: #475569;
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
             padding: 3px 8px;
             border-radius: 10px;
         }
@@ -104,8 +105,8 @@ ion-content {
             gap: 6px;
             padding: 10px;
             border-radius: 12px;
-            border: 1px solid rgba(255,255,255,0.1);
-            background: rgba(255,255,255,0.05);
+            border: 1px solid #cbd5e1;
+            background: #ffffff;
             color: #64748b;
             font-size: 14px;
             font-weight: 600;
@@ -115,15 +116,15 @@ ion-content {
             ion-icon { font-size: 16px; }
 
             &.expense-btn.active {
-                background: rgba(235,68,90,0.2);
-                border-color: #fb7185;
-                color: #fb7185;
+                background: #fff1f2;
+                border-color: #f43f5e;
+                color: #e11d48;
             }
 
             &.income-btn.active {
-                background: rgba(45,211,111,0.2);
-                border-color: #4ade80;
-                color: #4ade80;
+                background: #ecfdf5;
+                border-color: #10b981;
+                color: #059669;
             }
         }
     }
@@ -136,33 +137,33 @@ ion-content {
         .field-label {
             font-size: 12px;
             font-weight: 600;
-            color: #94a3b8;
+            color: #475569;
             letter-spacing: 0.4px;
 
-            .required { color: #fb7185; margin-left: 2px; }
+            .required { color: #e11d48; margin-left: 2px; }
         }
 
         .custom-input {
-            --background: rgba(255,255,255,0.07);
-            --color: #e2e8f0;
-            --placeholder-color: #475569;
+            --background: #ffffff;
+            --color: #0f172a;
+            --placeholder-color: #94a3b8;
             --padding-start: 14px;
             --padding-end: 14px;
             --padding-top: 12px;
             --padding-bottom: 12px;
             border-radius: 12px;
-            border: 1px solid rgba(255,255,255,0.1);
+            border: 1px solid #cbd5e1;
             font-size: 15px;
 
-            &:focus-within { border-color: #a78bfa; }
+            &:focus-within { border-color: #6366f1; }
         }
 
         .hint {
             font-size: 11px;
-            color: #475569;
+            color: #64748b;
             padding-left: 4px;
 
-            strong { color: #94a3b8; }
+            strong { color: #334155; }
         }
     }
 }
